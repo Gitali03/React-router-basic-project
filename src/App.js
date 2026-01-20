@@ -3,6 +3,7 @@ import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } 
 import Home from './pages/Home';
 import ProductsPage from './pages/Products';
 import RootLayout from './pages/Root';
+import ErrorPage from './pages/Error';
 //const routeDefinitions = createRoutesFromElements(
 //<Route>
 //<Route path='/' element={<Home />} />
@@ -15,6 +16,7 @@ const router = createBrowserRouter(
   [{
     path: '/',
     element: <RootLayout />,
+    errorElement: <ErrorPage/>,
     children: [
       { path: '/', element: <Home /> },
       { path: '/products', element: <ProductsPage /> }
@@ -22,6 +24,7 @@ const router = createBrowserRouter(
   },
 
   ]);
+
 function App() {
   return <RouterProvider router={router} />;
 }
