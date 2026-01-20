@@ -1,7 +1,8 @@
-import { Link} from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom';
 import Home from './pages/Home';
 import ProductsPage from './pages/Products';
+import RootLayout from './pages/Root';
 //const routeDefinitions = createRoutesFromElements(
 //<Route>
 //<Route path='/' element={<Home />} />
@@ -11,8 +12,15 @@ import ProductsPage from './pages/Products';
 //const router = createBrowserRouter(routeDefinitions);
 
 const router = createBrowserRouter(
-  [{ path: '/', element: <Home /> },
-  { path: '/products', element: <ProductsPage /> }
+  [{
+    path: '/',
+    element: <RootLayout />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/products', element: <ProductsPage /> }
+    ],
+  },
+
   ]);
 function App() {
   return <RouterProvider router={router} />;
