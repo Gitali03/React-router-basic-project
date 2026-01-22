@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import ProductsPage from './pages/Products';
 import RootLayout from './pages/Root';
 import ErrorPage from './pages/Error';
+import ProductDetail from './pages/ProductDetail';
 //const routeDefinitions = createRoutesFromElements(
 //<Route>
 //<Route path='/' element={<Home />} />
@@ -19,7 +20,8 @@ const router = createBrowserRouter(
     errorElement: <ErrorPage/>,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/products', element: <ProductsPage /> }
+      { path: '/products', element: <ProductsPage /> },
+      { path: '/products/:ProductId', element: <ProductDetail/>}
     ],
   },
 
