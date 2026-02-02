@@ -1,10 +1,15 @@
-import { Link } from 'react-router-dom';
-import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router-dom';
-import Home from './pages/Home';
-import ProductsPage from './pages/Products';
-import RootLayout from './pages/Root';
-import ErrorPage from './pages/Error';
-import ProductDetail from './pages/ProductDetail';
+import { Link } from "react-router-dom";
+import {
+  createBrowserRouter,
+  createRoutesFromElements,
+  Route,
+  RouterProvider,
+} from "react-router-dom";
+import Home from "./pages/Home";
+import ProductsPage from "./pages/Products";
+import RootLayout from "./pages/Root";
+import ErrorPage from "./pages/Error";
+import ProductDetail from "./pages/ProductDetail";
 //const routeDefinitions = createRoutesFromElements(
 //<Route>
 //<Route path='/' element={<Home />} />
@@ -13,19 +18,18 @@ import ProductDetail from './pages/ProductDetail';
 
 //const router = createBrowserRouter(routeDefinitions);
 
-const router = createBrowserRouter(
-  [{
-    path: '/',
+const router = createBrowserRouter([
+  {
+    path: "/",
     element: <RootLayout />,
-    errorElement: <ErrorPage/>,
+    errorElement: <ErrorPage />,
     children: [
-      { path: '', element: <Home /> },
-      { path: 'products', element: <ProductsPage /> },
-      { path: 'products/:ProductId', element: <ProductDetail/>}
+      { index: true, element: <Home /> },
+      { path: "products", element: <ProductsPage /> },
+      { path: "products/:ProductId", element: <ProductDetail /> },
     ],
   },
-
-  ]);
+]);
 
 function App() {
   return <RouterProvider router={router} />;
